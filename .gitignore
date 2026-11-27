@@ -1,0 +1,13 @@
+# Ignore private notes, raw audio, transcripts, and working files
+CONTEXTO.md
+itamar_paginas/
+texto_extraido/
+material/audios/
+material/*.pdf
+material/*.docx
+material/flavio_1.2/*.docx
+material/flavio_1.2/mapa_sp_regioes_prefeituras_regionais.jpeg
+material/flavio_1.2/open_innovation_quadrupla_helice_EN.jpeg
+apresentacao_g6.html
+apresentacao_g6.pdf
+.DS_Store
