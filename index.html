@@ -141,6 +141,18 @@
   .tech-cards.big .tech-desc { font-size: 18.5px; }
   .chip.blue { border-left-color: var(--blue); }
 
+  .photo-credit { position: absolute; left: 54px; bottom: 5px; z-index: 4; font-size: 11.5px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,0.8); padding: 1px 8px; border-radius: 6px; }
+
+  /* Foto nítida ocupando a metade direita do slide (a imagem conta a história) */
+  .half-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 45%; z-index: 1; overflow: hidden; background: var(--paper); }
+  .half-photo.split { display: grid; grid-template-rows: 1fr 1fr; gap: 6px; }
+  .half-photo figure { position: relative; margin: 0; overflow: hidden; min-height: 0; }
+  .half-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.15); }
+  .half-photo::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 70px; z-index: 2; background: linear-gradient(90deg, var(--paper), rgba(251,251,248,0)); }
+  .ph-cap { position: absolute; right: 14px; bottom: 14px; z-index: 3; max-width: 88%; background: rgba(255,255,255,0.93); color: var(--navy); font-size: 16px; font-weight: 800; padding: 6px 12px; border-radius: 10px; box-shadow: 0 6px 16px rgba(19,36,107,0.18); }
+  .half-w { max-width: 610px; }
+  .col-img { width: 100%; height: 150px; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(19,36,107,0.18); }
+
   .slide-inner { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; min-height: 0; }
 
   /* ===== TOP BAR ===== */
@@ -756,60 +768,162 @@
   </div>
 </section>
 
-<!-- ==================== 13. HANGZHOU (1/2) ==================== -->
+<!-- ==================== 13. HANGZHOU (1/5): O CASO ==================== -->
 <section class="slide">
-  <div class="bg-layer"><img class="bg-photo" src="assets/fotos/hangzhou_west_lake.jpg" alt=""></div>
+  <div class="bg-layer"><img class="bg-photo" src="assets/fotos/hangzhou_qianjiang.jpg" alt="Skyline de Qianjiang New City, Hangzhou"></div>
   <div class="bg-overlay overlay-left"></div>
-  <div class="photo-credit">Foto: CatOnMars (CC BY 4.0)</div>
+  <div class="photo-credit">Foto: Qianjiang New City, Hangzhou — MasaneMiyaPA (CC BY-SA 4.0)</div>
   <div class="slide-inner">
     <div class="topbar anim d1">
-      <span class="pill pill-blue">Contraponto Crítico · Experiência Internacional (1/2)</span>
+      <span class="pill pill-blue">Contraponto · Experiência Internacional (1/5)</span>
       <span class="slide-num"></span>
     </div>
-    <h1 class="title narrow anim d2">Hangzhou, China: <span class="title-accent">City Brain</span> (Alibaba, 2016–)</h1>
-    <div class="subtitle narrow anim d2">Cidade Digital (Smart City): o que o City Brain faz muito bem</div>
+    <h1 class="title narrow anim d2" style="font-size: 46px;">Hangzhou, China: <span class="title-accent">City Brain</span></h1>
+    <div class="subtitle narrow anim d2">O "cérebro" digital que administra a cidade</div>
     <div class="main narrow">
-      <div class="glass-strong anim-left d3" style="padding: 24px 28px;">
-        <ul class="bullets" style="gap: 20px;">
-          <li><span class="dot">✓</span><div><strong>IA + Big Data em tempo real:</strong> câmeras, sensores e GPS ajustam semáforos dinamicamente.</div></li>
-          <li><span class="dot">✓</span><div><strong>+15% de velocidade média</strong> no trânsito nas áreas piloto (distrito de Xiaoshan).</div></li>
-          <li><span class="dot">✓</span><div><strong>~50% menos tempo</strong> de chegada de ambulâncias com "onda verde" automática.</div></li>
-        </ul>
+      <div class="stack big">
+        <div class="item-new anim-left d3"><strong style="color: var(--red); margin-right: 12px;">2016</strong> lançado em Hangzhou</div>
+        <div class="item-new anim-left d4"><strong style="color: var(--red); margin-right: 12px;">Parceria</strong> Prefeitura + Alibaba Cloud</div>
+        <div class="item-new anim-left d5"><strong style="color: var(--red); margin-right: 12px;">Modelo</strong> replicado em outras cidades chinesas</div>
       </div>
-      <div class="note-strip anim d5">Lógica predominante: eficiência técnica top-down (Governo + Empresa).</div>
     </div>
     <div class="footer narrow anim d7">
-      <div><span class="footer-key">Cidade Digital:</span> eficiência tecnológica</div>
-      <div class="cite">Fonte: Hangzhou Municipal Gov. / Alibaba Cloud (2016–).</div>
+      <div><span class="footer-key">Exemplo 2.1</span> · Max</div>
+      <div class="cite">Fontes: China Daily (2017; 2018); Alibaba Cloud (2018).</div>
     </div>
   </div>
 </section>
 
-<!-- ==================== 14. HANGZHOU (2/2) ==================== -->
+<!-- ==================== 14. HANGZHOU (2/5): COMO FUNCIONA ==================== -->
 <section class="slide">
-  <div class="bg-layer"><img class="bg-photo" src="assets/fotos/hangzhou_rua.jpg" alt=""></div>
-  <div class="bg-overlay overlay-left"></div>
-  <div class="photo-credit">Foto: Ann Forsyth / Design for Health (CC BY 2.0)</div>
+  <div class="half-photo split">
+    <figure><img src="assets/fotos/cameras_poste_xangai.jpg" alt="Câmeras de vigilância num poste, Xangai"><span class="ph-cap">Coleta: câmeras no poste</span></figure>
+    <figure><img src="assets/fotos/hangzhou_rua.jpg" alt="Cruzamento com semáforos em Hangzhou"><span class="ph-cap">Ação: semáforos de Hangzhou</span></figure>
+  </div>
+  <div class="photo-credit">Fotos: Lukys1, Xangai (CC BY-SA 4.0); Ann Forsyth / Design for Health, Hangzhou (CC BY 2.0)</div>
   <div class="slide-inner">
-    <div class="topbar anim d1">
-      <span class="pill pill-blue">Contraponto Crítico · Experiência Internacional (2/2)</span>
+    <div class="topbar half-w anim d1">
+      <span class="pill pill-blue">Contraponto · Internacional (2/5)</span>
       <span class="slide-num"></span>
     </div>
-    <h1 class="title narrow anim d2">Olhar crítico: o limite sem <span class="title-accent">protagonismo cidadão</span></h1>
-    <div class="subtitle narrow anim d2">Eficiência ainda não basta para ser Cidade Humana</div>
-    <div class="main narrow">
-      <div class="glass-strong anim-left d3" style="padding: 24px 28px;">
-        <ul class="bullets" style="gap: 20px;">
-          <li><span class="dot" style="background: var(--red);">!</span><div><strong>Eficiência ≠ Cidade Humana:</strong> distinção essencial entre <em>Cidade Digital</em> e <em>Cidade Inteligente e Humana</em>.</div></li>
-          <li><span class="dot" style="background: var(--red);">!</span><div><strong>Falta a cocriação:</strong> sem participação dos moradores nas decisões, o cidadão continua apenas usuário.</div></li>
-          <li><span class="dot" style="background: var(--red);">!</span><div><strong>Lição territorial:</strong> a tecnologia deve ser ponte, nunca substituta da inteligência coletiva local.</div></li>
+    <h1 class="title half-w anim d2">Como funciona: <span class="title-accent">a máquina decide</span> o fluxo</h1>
+    <div class="subtitle half-w anim d2">Big Data + Inteligência Artificial em tempo real</div>
+    <div class="main half-w">
+      <div class="flow-stack">
+        <div class="flow-tier glass-strong anim d3"><h3>Coleta</h3><p>Câmeras de trânsito, sensores e GPS de veículos</p></div>
+        <div class="flow-arrow anim d4">↓</div>
+        <div class="flow-tier bridge anim-scale d5"><h3>Processamento por IA</h3><p>Plataforma da Alibaba analisa a cidade inteira em tempo real</p></div>
+        <div class="flow-arrow anim d6">↓</div>
+        <div class="flow-tier glass-strong anim d7"><h3>Ação automática</h3><p>Semáforos ajustados e "onda verde" para ambulâncias</p></div>
+      </div>
+    </div>
+    <div class="footer half-w anim d8">
+      <div><span class="footer-key">Tecnologias mediadoras:</span> IoT, Big Data, IA (slide 3)</div>
+      <div class="cite">LE BOURLEGAT, Texto didático 5, 2026, p. 16.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 15. HANGZHOU (3/5): RESULTADOS ==================== -->
+<section class="slide">
+  <div class="half-photo">
+    <figure style="height: 100%;"><img src="assets/fotos/ambulancia_xangai.jpg" alt="Ambulância chinesa (serviço 120)" style="object-position: 30% center;"><span class="ph-cap">"Onda verde": a ambulância chega na metade do tempo</span></figure>
+  </div>
+  <div class="photo-credit">Foto: ambulância em Xangai — Chainwit. (CC BY 4.0)</div>
+  <div class="slide-inner">
+    <div class="topbar half-w anim d1">
+      <span class="pill pill-blue">Contraponto · Internacional (3/5)</span>
+      <span class="slide-num"></span>
+    </div>
+    <h1 class="title half-w anim d2">Resultados: <span class="title-accent">eficiência</span> comprovada</h1>
+    <div class="subtitle half-w anim d2">O que o City Brain faz muito bem</div>
+    <div class="main half-w">
+      <div class="stat-row" style="grid-template-columns: 1fr 1fr;">
+        <div class="stat-card anim-scale d3">
+          <div class="stat-num" style="font-size: 64px;">+11%</div>
+          <div class="stat-label">velocidade do trânsito no distrito piloto (Xiaoshan)</div>
+        </div>
+        <div class="stat-card teal anim-scale d4">
+          <div class="stat-num" style="font-size: 64px;">½</div>
+          <div class="stat-label">do tempo para a ambulância chegar (≈30 → 14 min)</div>
+        </div>
+      </div>
+      <div class="note-strip anim d6">Lógica: eficiência técnica, de cima para baixo (Governo + Empresa)</div>
+    </div>
+    <div class="footer half-w anim d7">
+      <div><span class="footer-key">Cidade Digital:</span> eficiência dos serviços</div>
+      <div class="cite">China Daily (dez. 2017; dez. 2018).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 16. HANGZHOU (4/5): LEITURA PELO TEXTO 5 ==================== -->
+<section class="slide">
+  <div class="photo-credit">Fotos: trânsito em Pequim — Aaron Zhu (CC BY-SA 3.0); Lago do Oeste, Hangzhou — joiseyshowaa (CC BY-SA 2.0)</div>
+  <div class="slide-inner">
+    <div class="topbar anim d1">
+      <span class="pill pill-blue">Contraponto · Experiência Internacional (4/5)</span>
+      <span class="slide-num"></span>
+    </div>
+    <h1 class="title anim d2">Eficiência <span class="title-accent">não basta</span> para ser Cidade Humana</h1>
+    <div class="subtitle anim d2">Lendo Hangzhou pelo texto da professora</div>
+    <div class="main">
+      <div class="compare-wrap">
+        <div>
+          <img class="col-img anim d3" src="assets/fotos/transito_pequim.jpg" alt="Trânsito e torres numa metrópole chinesa">
+          <div class="col-tag old anim d3">Cidade Digital (Hangzhou)</div>
+          <div class="stack big">
+            <div class="item-old anim-left d4">Foco na eficiência dos serviços</div>
+            <div class="item-old anim-left d5">Governo + Empresa (top-down)</div>
+            <div class="item-old anim-left d6">Cidadão = usuário</div>
+          </div>
+        </div>
+        <div class="arrows-mid anim d5"><span>→</span><span>→</span><span>→</span></div>
+        <div>
+          <img class="col-img anim d3" src="assets/fotos/lago_oeste_bicicletas.jpg" alt="Pessoas de bicicleta numa ponte do Lago do Oeste, Hangzhou" style="object-position: center 8%; filter: brightness(1.35) contrast(1.15) saturate(0.9);">
+          <div class="col-tag new anim d3">Cidade Inteligente e Humana</div>
+          <div class="stack big">
+            <div class="item-new anim-right d4">Resolver problemas reais vividos</div>
+            <div class="item-new anim-right d5">Quádrupla Hélice (top-down + bottom-up)</div>
+            <div class="item-new anim-right d6">Cidadão = cocriador</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer anim d7">
+      <div><span class="footer-key">Falta a cocriação:</span> sem ela, a cidade é digital, não humana</div>
+      <div class="cite">LE BOURLEGAT, Texto didático 5, 2026, p. 16–19.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 17. HANGZHOU (5/5): A PROVA E A LIÇÃO ==================== -->
+<section class="slide">
+  <div class="half-photo">
+    <figure style="height: 100%;"><img src="assets/fotos/codigo_saude_pequim.jpg" alt="Fila num posto de controle do código de saúde, com QR code" style="object-position: 70% center;"><span class="ph-cap">Código de saúde: cada cidadão vira um QR code</span></figure>
+  </div>
+  <div class="photo-credit">Foto: posto do código de saúde, estação Pequim Sul — Whisper of the heart (CC BY-SA 4.0)</div>
+  <div class="slide-inner">
+    <div class="topbar half-w anim d1">
+      <span class="pill pill-blue">Contraponto · Internacional (5/5)</span>
+      <span class="slide-num"></span>
+    </div>
+    <h1 class="title half-w anim d2">Quando o cidadão <span class="title-accent">não é ouvido</span></h1>
+    <div class="subtitle half-w anim d2">Maio de 2020: a proposta da "nota de saúde" permanente</div>
+    <div class="main half-w">
+      <div class="glass-strong anim-left d3" style="padding: 16px 24px; margin-bottom: 12px;">
+        <ul class="bullets" style="gap: 14px;">
+          <li><span class="dot">1</span><div>Prefeitura propõe uma <strong>nota individual</strong> (exercício, fumo, bebida, sono)</div></li>
+          <li><span class="dot" style="background: var(--red);">2</span><div>Moradores reagem: <strong>privacidade e discriminação</strong></div></li>
+          <li><span class="dot" style="background: var(--blue);">3</span><div>A prefeitura <strong>recua</strong></div></li>
         </ul>
       </div>
-      <div class="note-strip red anim d5">Como colocar as pessoas e o território no centro da inovação? →</div>
+      <div class="big-quote anim-scale d5" style="font-size: 28px; padding: 16px 26px;">"A inteligência é humana e não das máquinas."</div>
+      <div class="note-strip red anim d7">Como colocar as pessoas e o território no centro? → Dourados (Malu)</div>
     </div>
-    <div class="footer narrow anim d7">
-      <div><span class="footer-key">Cidade Digital × Cidade Humana</span></div>
-      <div class="cite">LE BOURLEGAT, Texto didático 5, 2026, p. 16–18.</div>
+    <div class="footer half-w anim d8">
+      <div><span class="footer-key">Lição:</span> a tecnologia é ponte, não substituta da inteligência coletiva</div>
+      <div class="cite">CNN; Sixth Tone (mai. 2020) · LE BOURLEGAT, 2026, p. 18.</div>
     </div>
   </div>
 </section>
